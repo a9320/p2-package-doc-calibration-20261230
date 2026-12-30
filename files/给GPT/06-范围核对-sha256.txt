@@ -1,0 +1,17 @@
+# P2-4 文档校准（B 方案）范围核对 · 2026-12-30
+
+| 项 | 字节 | sha256 |
+|---|---|---|
+| doc 修改前（=整包终审包 02） | 7906 | `fdcec8790358cdbc57f2e49de9e2fe4eb314861677127c0ff9c44d1889f3d4a2` |
+| doc 修改后（终态） | 9083 | `3ee79535d01da08129b71ea343be0fea0fbec1f3bb20da0436ef6ba99157cb5b` |
+| doc P2-3 段 1–71 行（前后一致） | 5455 | `ab40b5318ea5a819effc683264b0ece272641bf4dc014433e3c5b1c1ffcfd2cb` |
+| 校准回执 reports/p2-4-文档校准-回执-20261230.md | 6092 | `0e72b3659cccb66cb8c53a59fda9cf99bf9205e1fea845cbaed7d579a0912eea` |
+
+## 31 个交付文件基线核对（对比整包终审包 05 清单）
+
+- 复算 31/31：**30 个不变 + 1 个变化**（仅 `docs/P2-实施说明与依赖闭环-v0.3.0.md`，即授权允许的唯一文件）。
+- `agent/task_runner.py` 98,348 B `9a4c80dbb2bc30d09c5a727227d675b0c93109c14ab05c84a480a2ea47c1d5e2`（不变）
+- `tests/test_task_runner_engine_mode.py` 40,546 B `1c8dfb7233ee64c230b589392f484beeeeb943f79a2bbac0933bacce540189c7`（不变）
+- P2-4 禁止修改 12 文件 sha16 全部不变（contracts `23c12f0d…` / ports `9f76efbc…` / engine `fa23cb32…` / pipeline `12576e2a…` / evidence_bridge `47fedeae…` / evidence_store `15650ce9…` / report_lang `3445dafc…` / types `1113a34b…` / gates `c33fbbc2…` / budget `d5ef4dc2…` / checkpoint `c393b70c…` / retry_protocol `32bd4365…`）。
+- 文档 CR=0、ASCII `~`=0、结尾单换行；`tests/test_task_runner_engine_mode.py` `def test_` 计数 = 33。
+
