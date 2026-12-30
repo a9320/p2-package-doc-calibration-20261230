@@ -1,0 +1,27 @@
+--- a/docs/P2-实施说明与依赖闭环-v0.3.0.md
++++ b/docs/P2-实施说明与依赖闭环-v0.3.0.md
+@@ -98,9 +98,23 @@
+ 
+ ### P2-4.3 测试覆盖
+ 
+-`tests/test_task_runner_engine_mode.py` 29 项：#1 mock 不变 / #2 engine 调一次 /
++`tests/test_task_runner_engine_mode.py` 33 项：#1 mock 不变 / #2 engine 调一次 /
+ #3 无注入 ValueError / #4 非法 mode fail-closed / #5 Request 字段语义 /
+ #6 T-33 / #6b 无候选不 eligible / #6c 畸形 verifications / #6d 严格类型（含 verdict str）/
+ #7 partial T-31 / #8 三类 T-32 不重试 / #9 非 AnalysisError 与非 AnalysisResult /
+ #10 T-11 三次尝试 + attempt audit + 恢复 / #11 三出口脱敏 / #12 十场景表驱动+集成+特别断言 /
+ #13 deferred 字段约束 / mock 闭环回归。
++后续新增 4 项：`test_port_unavailable_budget_block_no_retry` /
++`test_port_unavailable_deadline_block_no_retry` /
++`test_port_unavailable_budget_unknown_no_retry` /
++`test_port_unavailable_deadline_unknown_no_retry`。
++计数说明：29 初版 + ZCode 复核修复 2 + R1 2 = 33，与
++`reports/p2-4-实施回执-20261229.md` §二「新增测试 33/33 OK」一致。【20261230 B方案校准】
++
++### P2-4.4 偏差与未验证边界（20261230 B方案校准追加）
++
++- cancel 重检：未实现，属明确任务书偏差（`TaskRunner` 无独立可重检取消信号源；接口归外层编排/赛事适配层；接入真实赛事前必须补上取消信号及测试）。
++- permit 生命周期：归 `AnalysisEngine`/网关适配器负责；`TaskRunner` 层 NOT TESTED（未补造 permit 对象）。
++- U-1（真实 AnalysisEngine 集成）、U-3（真实平台 ledger `expired`/`settled`）、U-4（operator_dev 正式账本隔离）：NOT TESTED。
++- 真实模型、真实平台和账本行为不在 P2 验收范围；P2 整包 ACCEPTED 不代表上述已验证。
++- 正常完成 checkpoint 不写 `stop_reason` 键按「不写停止值」口径（GPT80 已接受）。
